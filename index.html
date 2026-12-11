@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Puppet Soccer 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- Touch controls (mobile) -->
+    <div id="touch-controls" aria-hidden="false">
+      <div class="touch-left">
+        <button class="tbtn" id="btn-left" aria-label="Izquierda">◀</button>
+        <button class="tbtn" id="btn-right" aria-label="Derecha">▶</button>
+      </div>
+      <div class="touch-right">
+        <button class="tbtn tbtn-jump" id="btn-jump" aria-label="Saltar">⤒</button>
+        <button class="tbtn tbtn-kick" id="btn-kick" aria-label="Patear">⚽</button>
+      </div>
+    </div>
+
+    <div id="rotate-hint">Girá el celular para jugar mejor 📱↔️</div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
