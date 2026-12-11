@@ -628,6 +628,23 @@ export function drawMenu(game, ctx) {
     drawButton(ctx, b, b.label, b.primary ? '#2f8a3a' : '#c97a2a');
   }
 
+  // preview del personaje seleccionado (para que se vea el "monito" en menú)
+  const previewTeam = game.teams.find(t => t.id === game.profile.selectedTeam) || game.teams[0];
+  const preview = {
+    x: 1015, y: 455, facing: -1, team: previewTeam,
+    bootAngle: 0.35, kickAnim: 0, squash: 1, blink: 0, kicking: false,
+    frozen: 0, slimed: 0
+  };
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.08)';
+  ctx.beginPath(); ctx.ellipse(preview.x, 520, 70, 12, 0, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  drawPuppet(ctx, preview, 72);
+  ctx.font = "800 18px 'Nunito', sans-serif";
+  ctx.fillStyle = '#5a3218';
+  ctx.textAlign = 'center';
+  ctx.fillText(previewTeam.name, 1015, 545);
+
   // footer hint
   ctx.font = "700 16px 'Nunito', sans-serif";
   ctx.fillStyle = '#6b4a2f';
